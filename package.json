@@ -1,0 +1,35 @@
+{
+  "name": "storefront-critic",
+  "version": "0.1.0",
+  "description": "Hostile visual QA critic for AI-generated e-commerce storefronts — available as a CLI tool and MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "storefront-critic": "./dist/cli.js",
+    "storefront-critic-mcp": "./dist/mcp.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "audit": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "dotenv": "^16.4.7",
+    "openai": "^4.96.0",
+    "playwright": "^1.52.0",
+    "pngjs": "^7.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/pngjs": "^6.0.5",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
