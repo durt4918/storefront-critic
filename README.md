@@ -75,7 +75,7 @@ Every storefront starts at **0.0 / 10.0** and must earn every point.
 ### 1. Install & Configure
 
 ```bash
-git clone https://github.com/your-org/storefront-critic.git
+git clone https://github.com/durt4918/storefront-critic.git
 cd storefront-critic
 npm install
 npx playwright install chromium
@@ -207,26 +207,14 @@ Example agent loop prompt:
 
 ---
 
-## 45-Second Demo Video
+## Sample Audit Results
 
-> **TODO:** Embed 45-second demo recording showing an AI coding agent failing the Ship Gate (`4.0/10`), reading `defectTickets` via MCP `audit_storefront_url`, repairing the storefront, and passing (`>= 8.5/10`) on the next pass.
->
-> `![45s Storefront Critic Self-Repair Demo](./docs/demo-placeholder.gif)`
-
----
-
-## Benchmark Table
-
-> **TODO:** Populate with evaluation results across AI-generated storefronts before and after automated MCP self-repair loops.
-
-| Storefront Template / Generator | Initial Score | Initial Hard Fails | Repair Passes | Final Score | Ship Gate |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| _TBD — Minimalist Apparel Store_ | — | — | — | — | — |
-| _TBD — Specialty Coffee DTC_ | — | — | — | — | — |
-| _TBD — Consumer Hardware Landing_ | — | — | — | — | — |
-| _TBD — Skincare Bundle Funnel_ | — | — | — | — | — |
-
----
+| Target | Key Signals | Score | Ship Gate |
+| --- | --- | :---: | :---: |
+| `https://www.amboras.com` (live) | `0/45` broken imgs (post lazy-load scroll), `0px` mobile overflow, 2 minor tickets | **8.6 / 10.0** | **PASS** |
+| Local fixture — healthy storefront | Zero console/network errors, zero overflow, valid imagery | **9.2 / 10.0** | **PASS** |
+| Local fixture — defective storefront | `1/1` broken img, `274px` mobile overflow, HTTP 404 + console error (hard-fail capped) | **4.0 / 10.0** | **FAIL** |
+| Local fixture — blank/empty render | Sparse text + uniform blank viewport variance detected (hard-fail capped) | **4.0 / 10.0** | **FAIL** |
 
 ## Project Structure
 
