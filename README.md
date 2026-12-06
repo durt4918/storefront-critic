@@ -68,6 +68,8 @@ Every storefront starts at **0.0 / 10.0** and must earn every point.
 ### Ship Gate
 **PASS** only if `overallScore >= 8.5` **AND** `hardFails.length === 0`.
 
+The LLM proposes category scores and defects, but it doesn't get the final say. `enforceRubricInvariants` in [`src/critic.ts`](src/critic.ts) recomputes the total, clamps each category to 0–2, adds any DOM-detected hard fail the model missed, and applies the cap and the gate. That logic is unit-tested in [`test/rubric.test.ts`](test/rubric.test.ts) (`npm test`).
+
 ---
 
 ## Quickstart
